@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-companion-desktop"
+version = "1.0.0"
+description = "Desktop agent monitoring service for Agent Companion system"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.5.0",
+    "httpx>=0.25.0",
+    "websockets>=12.0",
+    "watchdog>=3.0.0",
+    "psutil>=5.9.0",
+    "pyyaml>=6.0.1",
+    "click>=8.1.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0"
+]
+
+[project.scripts]
+agent-companion = "agent_companion.cli:main"

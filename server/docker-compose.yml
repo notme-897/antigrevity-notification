@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - SECRET_KEY=production-super-secret-key-change-me
+      - DATABASE_URL=sqlite+aiosqlite:///./agent_companion.db
+    volumes:
+      - ./data:/app/data
+    restart: always

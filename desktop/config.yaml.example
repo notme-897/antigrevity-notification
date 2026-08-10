@@ -1,0 +1,23 @@
+server:
+  url: "http://localhost:8000"
+  ws_url: "ws://localhost:8000/api/v1/ws"
+  secret_key: "default-secret-change-me"
+  retry_interval: 5
+  max_retries: 3
+
+monitoring:
+  poll_interval: 2
+  active_plugins:
+    - antigravity
+    - claude_code
+    - cursor
+
+antigravity:
+  log_path: "~/.gemini/antigravity/brain"
+  process_name: "antigravity"
+
+claude_code:
+  process_name: "claude"
+
+cursor:
+  process_name: "Cursor"
